@@ -46,14 +46,14 @@ Each `key` is tied to a component within the client and the `value` sets data fo
 | 27 | accStreak | **Integer** | The ID of the player's trail. Is not sent, see [trivia](#trivia) |
 | 28* | accGlow | **Bool** | If the player has glow enabled |
 | 29* | isRegistered | **Bool** | If the player is registered |
-| 30* | globalRank | **Integer** | The player's rank by stars among enabled, non-leaderboard-banned accounts; `0` for a leaderboard-banned account |
+| 30* | globalRank | **Integer** | The player's rank by stars among non-leaderboard-banned accounts; `0` for a leaderboard-banned account |
 | 31* | friendState | **Integer** | Friendship status. Empty = Unfriended, 1 = Friended, 3 = Friend request sent to the player, 4 = Friend request received from the player |
 | 32* | friendRequestID | **Integer** | An ID unique to each friend request<br/>*(only returned if player sent you a friend request)* |
 | 35* | friendRequestMessage | **String** | The friend request's message, encoded in [base64](/topics/encryption/base64.md)<br/>*(only returned if player sent you a friend request)* |
 | 37* | friendRequestAge | **Integer** | How long ago the friend request was sent (e.g. "2 months")<br/>*(only returned if player sent you a friend request)* |
 | 38* | messages | **Integer** | The number of unread messages you have<br/>*(only returned when logged in and viewing your own profile)* |
 | 39* | friendRequests | **Integer** | The number of pending, non-ignored friend requests you have<br/>*(only returned when logged in and viewing your own profile)* |
-| 40* | newFriends | **Integer** | The number of friendships marked as new<br/>*(only returned when logged in and viewing your own profile)* |
+| 40* | newFriends | **Integer** | The number of new friends you have<br/>*(only returned when logged in and viewing your own profile)* |
 | 41 | newFriendRequest | **Bool** | Whether a friend request is new |
 | 42* | age | **String** | The time since you submitted a levelScore<br/>*(only returned by [getGJLevelScores211](/endpoints/levels/getGJLevelScores211 ))* |
 | 43* | accSpider | **Integer** | The ID of the player's spider |

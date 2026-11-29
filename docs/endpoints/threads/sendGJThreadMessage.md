@@ -1,6 +1,6 @@
 # sendGJThreadMessage.php
 
-Sends a message in an existing thread or starts a new thread. A sender can post at most 20 messages in any rolling 60-second period.
+Sends a message in an existing thread or starts a new thread. This endpoint has a cooldown of 20 messages per minute.
 
 ## Parameters
 
