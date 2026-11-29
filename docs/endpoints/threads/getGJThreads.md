@@ -25,11 +25,13 @@ A list of [Thread Objects](/resources/server/thread.md) separated by pipes `|`. 
 
 The page info has 5 values separated with colons `:`, which are:
 
-- total - total number of levels for the query
+- total - total number of threads matching the query
 - offset - offset from which the current page starts
-- amount - number of levels per page (always 10 for the gd servers)
-- invites - the amount of new invites
+- amount - page size (10)
+- invites - number of unignored pending invites
 - interval - how often to refresh threads (in seconds). The GD server sets this to 60
+
+Threads are ordered with pinned threads first, then by most recently updated. The `filter` parameter selects all threads (`0`), DMs (`1`) or group threads (`2`). A `user` filter requires all of its account IDs to be active members of the thread. The `page` parameter is zero-based.
 
 ## Example
 
