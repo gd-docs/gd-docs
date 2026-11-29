@@ -17,7 +17,7 @@ Endpoint used by moderators to send levels to RobTop
 | `binaryVersion`<ParamInfo req="always"/> | <ParamDesc name="binaryVersion"/> |
 | `feature`<ParamInfo req="always"/> | 0 for star rate, 1 for feature, 2 for epic, 3 for legendary, 4 for mythic |
 | `coin`<ParamInfo req="always"/> | 0 for Unverified Coins, 1 for Verified Coins |
-| `demonDiff`<ParamInfo req="always"/> | Demon Rating, 0 for Easy Demon, 5 for Extreme Demon. 0 if not demon. |
+| `demonDiff`<ParamInfo req="always"/> | 1-5 for Easy Demon to Extreme Demon. 0 if the level is not demon difficulty. |
 | `udid` | <ParamDesc name="udid"/> |
 | `uuid` | <ParamDesc name="uuid"/> |
 | `dvs` | <ParamDesc name="dvs"/> |
