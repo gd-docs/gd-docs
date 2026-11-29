@@ -21,7 +21,7 @@ Uploads a comment to a user level.
 | `udid`<ParamInfo req="no" sent="always"/> | <ParamDesc name="udid"/> |
 | `uuid`<ParamInfo req="no" sent="always"/> | <ParamDesc name="uuid"/> |
 | `dvs`<ParamInfo req="no" sent="always"/> | <ParamDesc name="dvs"/> |
-
+| `cType` <ParamInfo req="no" sent="cond"/> | The comment type. `6` for an Editor SFX Pack; not sent otherwise. |
 <ParamInfoFooter/>
 </ParamGroup>
 
