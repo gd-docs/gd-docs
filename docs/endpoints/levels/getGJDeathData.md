@@ -24,11 +24,11 @@ Fetches the death data for a level.
 ## Response
 
 ```plaintext
-{unknown1};{unknown2};{encodedDeathData}
+{deathUploadRate};{deathDataVersion};{encodedDeathData}
 ```
 
-- `{unk1}` unknown, seems to be either 0 or 1000
-- `{unk2}` unknown, seems to range 0-3
+- `{deathUploadRate}` the rate to upload death data, 0 = don't upload, 1000 = always upload, 1-999 = see [formula](https://github.com/geode-sdk/bindings/commit/24b26784768e797f37ebdec6254c5d94ee7a8a20#diff-7c332be87e6f2197d84dc67ae3edd774e8edb08d496f6b1d29e2370c30849ce6R11569-R11570)
+- `{deathDataVersion}` the death data version, same as the level [version](/resources/server/level#level-structure#:~:text=version)
 - `{encodedDeathData}` is the death data encoded as a [Level String](/topics/levelstring_encoding_decoding#decoding), in the format `{deathMarkers}|{globalProgress}`
     - `{deathMarkers}` is a list of death markers in the following format, separated by `;`:
       - `{x},{y},{deaths},{deathPercentage},{wallPercentage},{unk},{stars},{deathPercentageBorder},{wallPercentageBorder}`
