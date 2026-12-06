@@ -22,13 +22,13 @@ Uploads the user's death data to the server.
 </ParamGroup>
 
 ### Data
-
+One or multiple [death data](#format) entries, separated by `;`
 
 #### Format
-`{levelID},{unk},{encodedDeathData}`
+`{entry};{entry};...`, where each entry is `{levelID},{levelVersion},{encodedDeathData}`
 - `{levelID}` is the ID of the level to upload death data for
-- `{unk}` unknown, maybe total deaths?
-- `{encodedDeathData}` is the death data encoded as a [Level String](/topics/levelstring_encoding_decoding#encoding), in the format `{deathMarkers};{percentages};{completed}`
+- `{levelVersion}` is the version of the level to upload death data for
+- `{encodedDeathData}` is the death data encoded as a [Level String](/topics/levelstring_encoding_decoding#encoding), in the format `{deathMarkers};{percentages};{completions}`
   - `{deathMarkers}` is a list of death markers in the format `{x},{y},{deaths},{percent},{x},{y},{deaths},{percent},...`
   - `{percentages}` is a list of the user's deaths by percentage in the format `{percentage},{deaths},{percentage},{deaths},...`
   - `{completions}` is the number of times the user has completed the level
