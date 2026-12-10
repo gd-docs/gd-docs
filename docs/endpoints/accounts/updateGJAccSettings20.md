@@ -15,7 +15,7 @@ Updates a user's account settings
 | `frS`<ParamInfo req="no" sent="always"/> | Who the user allows friend requests from: 0 for anyone, 1 for no one, 2 for anyone + they can include a message |
 | `cS`<ParamInfo req="no" sent="always"/> | Who the user allows to view their comments: 0 for anyone, 1 for just friends, and 2 for only themselves |
 | `gF` | Who the user allows group chat invites from: 0 for anyone, 1 for friends, and 2 for no one |
-| `gO` | Unknown, sent as 2 |
+| `gO` | "All" setting for group invites (Advisor and Moderator only). 1 = On, 2 = Off |
 | `yt`<ParamInfo req="no" sent="always"/> | The end of the link to the user's youtube channel, after the `/channel/`. e.g. `UCZoN2WLAooS6uhREa9Cgpwg` |
 | `twitter`<ParamInfo req="no" sent="always"/> | The user's twitter handle |
 | `twitch`<ParamInfo req="no" sent="always"/> | The user's twitch username |
