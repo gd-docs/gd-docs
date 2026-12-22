@@ -24,11 +24,11 @@ Fetches the death data for a level.
 ## Response
 
 ```plaintext
-{unknown1};{unknown2};{encodedDeathData}
+{unknown1};{levelVersion};{encodedDeathData}
 ```
 
 - `{unk1}` unknown, seems to be either 0 or 1000
-- `{unk2}` unknown, seems to range 0-3
+- `{levelVersion}` is the version in which the death data were saved
 - `{encodedDeathData}` is the death data encoded as a [Level String](/topics/levelstring_encoding_decoding#decoding), in the format `{deathMarkers}|{globalProgress}`
     - `{deathMarkers}` is a list of death markers in the following format, separated by `;`:
       - `{x},{y},{deaths},{deathPercentage},{wallPercentage},{unk},{stars},{deathPercentageBorder},{wallPercentageBorder}`
