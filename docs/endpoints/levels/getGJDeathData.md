@@ -10,6 +10,7 @@ Fetches the death data for a level.
 | --------- | ----------- |
 | `secret` <ParamInfo req="always"/> | <ParamDesc name="secret" type="common"/> |
 | `levelID` <ParamInfo req="always"/> | The ID of the level to fetch death data for |
+| `levelVersion` <ParamInfo req="no" sent="always"/> | The version of the level to fetch the death data for |
 | `gameVersion`<ParamInfo req="no" sent="always"/> | <ParamDesc name="gameVersion"/> |
 | `binaryVersion`<ParamInfo req="no" sent="always"/> | <ParamDesc name="binaryVersion"/> |
 | `udid`<ParamInfo req="no" sent="always"/> | <ParamDesc name="udid"/> |
@@ -24,11 +25,11 @@ Fetches the death data for a level.
 ## Response
 
 ```plaintext
-{unknown1};{unknown2};{encodedDeathData}
+{unknown1};{levelVersion};{encodedDeathData}
 ```
 
 - `{unk1}` unknown, seems to be either 0 or 1000
-- `{unk2}` unknown, seems to range 0-3
+- `{levelVersion}` is the version of the level that the death data belongs to
 - `{encodedDeathData}` is the death data encoded as a [Level String](/topics/levelstring_encoding_decoding#decoding), in the format `{deathMarkers}|{globalProgress}`
     - `{deathMarkers}` is a list of death markers in the following format, separated by `;`:
       - `{x},{y},{deaths},{deathPercentage},{wallPercentage},{unk},{stars},{deathPercentageBorder},{wallPercentageBorder}`
