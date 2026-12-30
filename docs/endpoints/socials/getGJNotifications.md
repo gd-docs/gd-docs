@@ -20,21 +20,30 @@ Fetches your notifications.
 
 ## Bit Mask
 
-The `mask` parameter represents which notification types are enabled/disabled. As of now there are 6 toggleable notification types:
+The `mask` parameter is a bit field of the notification types you have enabled: a set bit means enabled, a cleared bit means disabled.
 
-`XXXXXXXXX365X421`
+| Bit | Value | Setting | [Notification types](/resources/server/notification.md#notification-types) |
+| --- | ----- | ---------------- | --------------- |
+| 0   | `1`   | Friend Uploads   | `2`, `3`, `10`  |
+| 1   | `2`   | Followed Uploads | `2`, `3`, `10`  |
+| 2   | `4`   | Downloads        | `11`            |
+| 4   | `16`  | Followers        | `13`            |
+| 5   | `32`  | Friend Accepts   | `14`            |
+| 6   | `64`  | Friend Rates     | `15`            |
 
-- 1 - Friend Uploads
-- 2 - Followed Uploads
-- 3 - Friend Rates
-- 4 - Downloads
-- 5 - Followers
-- 6 - Friend Accepts
-- X - always 1, no effect if set to 0
+Type `6` (Hyped) has no toggle and is always included.
+
+To build the mask, start at `65535` and subtract the value of each disabled setting:
+- Everything enabled: `65535`
+- Downloads disabled: `65535 - 4 = 65531`
+- Followers and Friend Rates disabled: `65535 - 16 - 64 = 65455`
+- Everything disabled: `65416`
 
 ## Response
 
-The [Notification Objects](/resources/server/notification.md), separated by pipes `|`. After that, a `#` separates the page info, which is in the format `total:offset:amount` where total is the total number of notifications for the query, offset is the offset from which the current page starts and amount is the number of notifications per page.
+The [Notification Objects](/resources/server/notification.md), separated by pipes `|`, ordered from newest to oldest. After that, a `#` separates the page info, which is in the format `total:offset:amount` where total is the total number of notifications for the query, offset is the offset from which the current page starts and amount is the number of notifications per page.
+
+All notifications returned by this request are marked as read, so their `isNew` key (key 7) will be `0` the next time they are fetched.
 
 ## Example Response
 
