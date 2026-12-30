@@ -56,6 +56,8 @@ Notifications of types `2`, `3`, `6`, `11` and `13` are only ever sent once per 
 
 Which of these types you receive is controlled by a per-account [bit mask](/endpoints/socials/getGJNotifications.md#bit-mask).
 
+*Please note that this list isn't complete; it only contains currently known types.*
+
 #### Daily Level/Weekly Demon (types 2 & 3)
 
 - **Title:** `Daily Level!`/`Weekly Demon!`
